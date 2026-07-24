@@ -1,0 +1,56 @@
+spring:
+  application:
+    name: checkmate-be
+
+  config:
+    import: optional:classpath:application-secret.yml
+
+  jpa:
+    hibernate:
+      ddl-auto: update
+
+    show-sql: true
+    properties:
+      hibernate:
+        format_sql: true
+        dialect: org.hibernate.dialect.MySQL8Dialect
+
+  servlet:
+    multipart:
+      max-request-size: 100MB
+      max-file-size: 100MB
+
+springdoc:
+  paths-to-match:
+    - /api/**
+
+  # API가 생성 및 소비하는 기본 미디어 타입 지정
+  default-consumes-media-type: application/json;charset=UTF-8
+  default-produces-media-type: application/json;charset=UTF-8
+
+  # OpenAPI 문서 생성을 위한 캐싱 설정 (true = 비활성화)
+  cache:
+    disabled: true
+
+  # OpenAPI 명세 문서의 경로 설정
+  api-docs:
+    path: /docs/json
+    groups:
+      enabled: true
+
+  # Swagger UI 활성화 여부 및 경로 설정
+  swagger-ui:
+    enabled: true
+    path: /docs.html
+    tags-sorter: alpha
+    operations-sorter: alpha
+    disable-swagger-default-url: true
+    display-request-duration: true
+
+logging:
+  level:
+    root: INFO
+    com.checkmate: DEBUG
+
+fastapi:
+  baseUrl: https://checkmate-c103-checkmate.hf.space/api
